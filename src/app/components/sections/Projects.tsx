@@ -116,7 +116,7 @@ export const Projects = () => {
                 </div>
                 
                 <div className="flex gap-4 mt-2 pt-4 border-t border-outline-variant/50">
-                  <Link href="https://github.com/Obiwumma/react-spotify" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
+                  <Link href="https://react-spotify-drab.vercel.app" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
                     {/* <span className="material-symbols-outlined text-[16px]">open_in_new</span> */}
                     [ LIVE DEMO ]
                   </Link>
