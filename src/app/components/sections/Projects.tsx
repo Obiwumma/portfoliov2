@@ -51,12 +51,12 @@ export const Projects = () => {
                   <span className="text-primary-fixed-dim opacity-50 text-sm font-normal">&gt;_</span>
                   Lockerroom
                 </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">Architected a robust backend data layer and scalable frontend interface for premium e-commerce.</p>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">Full-stack football jersey store with Stripe checkout, JWT auth, a size-aware cart and wishlist, and server-side price and stock validation.</p>
               </div>
               
               <div className="mt-auto flex flex-col gap-stack-md">
                 <div className="flex flex-wrap gap-2">
-                  {['Next.js', 'TypeScript', 'Express', 'PostgreSQL', 'Drizzle'].map((tech) => (
+                  {['Next.js', 'TypeScript', 'Express', 'PostgreSQL', 'Drizzle', 'Stripe'].map((tech) => (
                     <span key={tech} className="font-code-sm text-code-sm border border-outline-variant rounded px-2 py-1 text-on-surface-variant bg-background transition-all duration-300 group-hover:border-primary-fixed-dim/30 group-hover:text-primary-fixed-dim">
                       {tech}
                     </span>
@@ -129,7 +129,7 @@ export const Projects = () => {
             </div>
           </motion.div>
 
-          {/* Project Card 3: BACKEND/DATA */}
+          {/* Project Card 3: AI EDTECH (Zuri) */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }} 
             whileInView={{ opacity: 1, y: 0 }} 
@@ -139,8 +139,8 @@ export const Projects = () => {
           >
             <div className="relative w-full h-48 border-b border-outline-variant overflow-hidden bg-surface-container-lowest">
               <Image 
-                src="/banking.PNG" 
-                alt="Veritas Bank Interface" 
+                src="/zuri.png" 
+                alt="Zuri Learning Platform Interface" 
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
@@ -154,14 +154,14 @@ export const Projects = () => {
               <div className="mb-stack-lg">
                 <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-sm flex items-center gap-2 group-hover:text-primary-fixed-dim transition-colors duration-300">
                   <span className="text-primary-fixed-dim opacity-50 text-sm font-normal">&gt;_</span>
-                  Veritas Bank
+                  Zuri
                 </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">Enterprise-grade financial system with complex PL/SQL logic and highly secure transactions.</p>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">AI study platform that turns recorded lectures and past exam questions into short practice sessions, showing students exactly what to revise next.</p>
               </div>
               
               <div className="mt-auto flex flex-col gap-stack-md">
                 <div className="flex flex-wrap gap-2">
-                  {['Next.js', 'Python', 'Oracle DB', 'PL/SQL'].map((tech) => (
+                  {['Next.js', 'TypeScript', 'PostgreSQL', 'AI / LLM API'].map((tech) => (
                     <span key={tech} className="font-code-sm text-code-sm border border-outline-variant rounded px-2 py-1 text-on-surface-variant bg-background transition-all duration-300 group-hover:border-primary-fixed-dim/30 group-hover:text-primary-fixed-dim">
                       {tech}
                     </span>
@@ -169,7 +169,7 @@ export const Projects = () => {
                 </div>
                 
                 <div className="flex gap-4 mt-2 pt-4 border-t border-outline-variant/50">
-                  <Link href="https://veritas-frontend-snowy.vercel.app/" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
+                  <Link href="https://zurilearn.com" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
                     {/* <span className="material-symbols-outlined text-[16px]">open_in_new</span> */}
                     [ LIVE DEMO ]
                   </Link>
@@ -205,7 +205,7 @@ export const Projects = () => {
                   <span className="text-primary-fixed-dim opacity-50 text-sm font-normal">&gt;_</span>
                   Predictive ML
                 </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">Machine learning pipeline utilizing Random Forest for analytics with interpretability via LIME & SHAP.</p>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">University admission prediction system built on a Random Forest model, with every prediction explained using LIME & SHAP.</p>
               </div>
               
               <div className="mt-auto flex flex-col gap-stack-md">
