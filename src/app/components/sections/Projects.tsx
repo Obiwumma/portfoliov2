@@ -1,236 +1,191 @@
-'use client';
-
-import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import { PROJECTS, PROFILE, type Project } from "../../data/content";
+import { Reveal } from "../ui/Reveal";
+import { SpotlightCard } from "../ui/SpotlightCard";
+import { ArrowUpRight, Check, Code } from "../ui/Icons";
+
+const linkBase =
+  "inline-flex items-center gap-1.5 font-label-caps text-label-caps rounded transition-all duration-300";
+
+function ProjectLinks({ project, size = "sm" }: { project: Project; size?: "sm" | "lg" }) {
+  const pad = size === "lg" ? "px-5 py-3.5" : "px-3.5 py-2.5";
+  return (
+    <div className="flex flex-wrap gap-2.5">
+      {project.live && (
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} live site (opens in a new tab)`}
+          className={`${linkBase} ${pad} bg-primary-fixed-dim/10 border border-primary-fixed-dim/40 text-primary-fixed-dim hover:bg-primary-fixed-dim hover:text-on-primary hover:shadow-[0_0_20px_rgba(102,252,241,0.35)]`}
+        >
+          {size === "lg" ? "VISIT LIVE SITE" : "LIVE DEMO"} <ArrowUpRight size={15} />
+        </a>
+      )}
+      {project.source && (
+        <a
+          href={project.source}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} source code on GitHub (opens in a new tab)`}
+          className={`${linkBase} ${pad} border border-outline text-on-surface hover:border-primary-fixed-dim hover:text-primary-fixed-dim`}
+        >
+          <Code size={15} /> SOURCE
+        </a>
+      )}
+    </div>
+  );
+}
+
+function TechList({ tech }: { tech: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2" aria-label="Built with">
+      {tech.map((t) => (
+        <li
+          key={t}
+          className="font-code-sm text-[12px] border border-outline-variant rounded px-2.5 py-1 text-on-surface-variant bg-background/60 transition-colors duration-300 group-hover:border-primary-fixed-dim/25 group-hover:text-on-surface"
+        >
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function FeaturedProject({ project }: { project: Project }) {
+  return (
+    <Reveal>
+      <SpotlightCard className="group relative grid lg:grid-cols-12 overflow-hidden rounded-xl border border-outline bg-surface transition-colors duration-500 hover:border-primary-fixed-dim/40">
+        <div className="absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-primary-fixed-dim/70 to-transparent" aria-hidden />
+
+        <div className="relative lg:col-span-7 aspect-16/10 lg:aspect-auto lg:min-h-105 overflow-hidden border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface-container-lowest">
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            className="object-cover object-top-left transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-surface/40 to-transparent pointer-events-none" aria-hidden />
+        </div>
+
+        <div className="lg:col-span-5 p-6 md:p-10 flex flex-col">
+          <div className="flex flex-wrap items-center gap-3">
+            {project.badge && (
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#28C840]/10 border border-[#28C840]/30 px-3 py-1 font-code-sm text-[12px] text-[#5BE07A]">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-[#28C840] opacity-70 animate-ping" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#28C840]" />
+                </span>
+                {project.badge}
+              </span>
+            )}
+            <span className="font-code-sm text-[12px] text-on-surface-variant">Featured project</span>
+          </div>
+
+          <h3 className="mt-5 font-headline-lg text-[36px] md:text-[44px] font-bold tracking-tight text-heading">
+            {project.title}
+          </h3>
+          {project.role && (
+            <p className="mt-1 font-code-sm text-code-sm text-primary-fixed-dim">
+              Role <span className="text-on-surface-variant">{"//"}</span> {project.role}
+            </p>
+          )}
+          <p className="mt-5 font-body-md text-body-md text-on-surface-variant leading-relaxed">{project.description}</p>
+
+          {project.highlights && (
+            <ul className="mt-6 space-y-2.5">
+              {project.highlights.map((h) => (
+                <li key={h} className="flex gap-3 font-body-md text-[15px] text-on-surface">
+                  <Check size={17} className="mt-0.5 shrink-0 text-primary-fixed-dim" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-8">
+            <TechList tech={project.tech} />
+          </div>
+          <div className="mt-8 pt-6 border-t border-outline-variant/70 lg:mt-auto">
+            <ProjectLinks project={project} size="lg" />
+          </div>
+        </div>
+      </SpotlightCard>
+    </Reveal>
+  );
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <Reveal delay={index * 0.08} className="h-full">
+      <SpotlightCard className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-primary-fixed-dim/40 hover:shadow-[0_18px_50px_-20px_rgba(102,252,241,0.25)]">
+        <div className="relative aspect-16/10 overflow-hidden border-b border-outline-variant bg-surface-container-lowest">
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover object-top-left transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          />
+        </div>
+
+        <div className="flex grow flex-col p-6">
+          <p className="font-code-sm text-[12px] text-primary-fixed-dim/90">{project.kind}</p>
+          <h3 className="mt-2 font-headline-md text-headline-md text-heading flex items-center gap-2">
+            <span className="text-primary-fixed-dim/60 text-sm font-normal" aria-hidden>&gt;_</span>
+            {project.title}
+          </h3>
+          <p className="mt-3 font-body-md text-[15px] leading-relaxed text-on-surface-variant">{project.description}</p>
+          <div className="mt-6 mb-6">
+            <TechList tech={project.tech} />
+          </div>
+          <div className="mt-auto pt-5 border-t border-outline-variant/60">
+            <ProjectLinks project={project} />
+          </div>
+        </div>
+      </SpotlightCard>
+    </Reveal>
+  );
+}
 
 export const Projects = () => {
+  const featured = PROJECTS.filter((p) => p.featured);
+  const rest = PROJECTS.filter((p) => !p.featured);
+
   return (
-    <section className="border-t border-outline-variant relative z-10" id="work">
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }} 
-          whileInView={{ opacity: 1, y: 0 }} 
-          viewport={{ once: true, margin: "-100px" }} 
-          transition={{ duration: 0.6 }}
-          className="md:col-span-4"
-        >
-          <h2 className="font-headline-md text-headline-md text-on-surface uppercase flex items-center gap-3">
-            <span className="text-primary-fixed-dim animate-pulse"></span>
-            PROJECTS
-          </h2>
-        </motion.div>
-
-        <div className="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter">
-          
-          {/* Project Card 1: FULLSTACK */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true, margin: "-50px" }} 
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="border border-outline-variant rounded-lg transition-all duration-300 flex flex-col bg-surface group hover:border-primary-fixed-dim hover:shadow-[0_0_20px_rgba(102,252,241,0.15)] hover:-translate-y-1 relative overflow-hidden"
+    <section id="work" className="border-t border-outline-variant relative">
+      <div className="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-24 md:py-32">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <div>
+            <p className="font-code-sm text-code-sm text-primary-fixed-dim mb-3">
+              02 <span className="text-on-surface-variant">{"//"}</span> work
+            </p>
+            <h2 className="font-headline-lg text-[28px] md:text-headline-lg text-heading tracking-tight">Selected work</h2>
+            <p className="mt-3 font-body-md text-body-md text-on-surface-variant max-w-xl">
+              A live product with real users, plus projects that show how I build across the stack.
+            </p>
+          </div>
+          <a
+            href={PROFILE.socials[0].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed-dim transition-colors"
           >
-            <div className="relative w-full h-48 border-b border-outline-variant overflow-hidden bg-surface-container-lowest">
-              <Image 
-                src="/lockerroom.PNG" 
-                alt="Lockerroom Interface" 
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
-                priority
-              />
-              <div className="absolute inset-0 bg-primary-fixed-dim/20 mix-blend-color group-hover:opacity-0 transition-opacity duration-500 pointer-events-none"></div>
-            </div>
+            MORE ON GITHUB
+            <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </Reveal>
 
-            <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary-fixed-dim to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
-            
-            <div className="p-stack-lg flex flex-col grow relative z-10">
-              <div className="mb-stack-lg">
-                <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-sm flex items-center gap-2 group-hover:text-primary-fixed-dim transition-colors duration-300">
-                  <span className="text-primary-fixed-dim opacity-50 text-sm font-normal">&gt;_</span>
-                  Lockerroom
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">Full-stack football jersey store with Stripe checkout, JWT auth, a size-aware cart and wishlist, and server-side price and stock validation.</p>
-              </div>
-              
-              <div className="mt-auto flex flex-col gap-stack-md">
-                <div className="flex flex-wrap gap-2">
-                  {['Next.js', 'TypeScript', 'Express', 'PostgreSQL', 'Drizzle', 'Stripe'].map((tech) => (
-                    <span key={tech} className="font-code-sm text-code-sm border border-outline-variant rounded px-2 py-1 text-on-surface-variant bg-background transition-all duration-300 group-hover:border-primary-fixed-dim/30 group-hover:text-primary-fixed-dim">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex gap-4 mt-2 pt-4 border-t border-outline-variant/50">
-                  <Link href="https://codealpha-tasks-e-commerce.vercel.app/login" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
-                    [ LIVE DEMO ]
-                  </Link>
-                  <Link href="https://github.com/Obiwumma/codealpha_tasks_E-commerce" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
-                    {/* <span className="material-symbols-outlined text-[16px]">code</span> */}
-                    [ SOURCE CODE ]
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Project Card 2: FRONTEND UI/UX (Spotify Clone) */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true, margin: "-50px" }} 
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="border border-outline-variant rounded-lg transition-all duration-300 flex flex-col bg-surface group hover:border-primary-fixed-dim hover:shadow-[0_0_20px_rgba(102,252,241,0.15)] hover:-translate-y-1 relative overflow-hidden"
-          >
-            <div className="relative w-full h-48 border-b border-outline-variant overflow-hidden bg-surface-container-lowest">
-              <Image 
-                src="/spotify-clone.PNG" 
-                alt="Spotify Web Player Clone" 
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-primary-fixed-dim/20 mix-blend-color group-hover:opacity-0 transition-opacity duration-500 pointer-events-none"></div>
-            </div>
-
-            <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary-fixed-dim to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
-            
-            <div className="p-stack-lg flex flex-col grow relative z-10">
-              <div className="mb-stack-lg">
-                <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-sm flex items-center gap-2 group-hover:text-primary-fixed-dim transition-colors duration-300">
-                  <span className="text-primary-fixed-dim opacity-50 text-sm font-normal">&gt;_</span>
-                  Spotify Web Clone
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">Pixel-perfect frontend architecture showcasing complex global state management, audio playback controls, and responsive CSS grids.</p>
-              </div>
-              
-              <div className="mt-auto flex flex-col gap-stack-md">
-                <div className="flex flex-wrap gap-2">
-                  {['React', 'Zustand', 'Tailwind CSS', 'Web Audio API'].map((tech) => (
-                    <span key={tech} className="font-code-sm text-code-sm border border-outline-variant rounded px-2 py-1 text-on-surface-variant bg-background transition-all duration-300 group-hover:border-primary-fixed-dim/30 group-hover:text-primary-fixed-dim">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex gap-4 mt-2 pt-4 border-t border-outline-variant/50">
-                  <Link href="https://react-spotify-drab.vercel.app" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
-                    {/* <span className="material-symbols-outlined text-[16px]">open_in_new</span> */}
-                    [ LIVE DEMO ]
-                  </Link>
-                  <Link href="https://github.com/Obiwumma/react-spotify" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
-                    {/* <span className="material-symbols-outlined text-[16px]"></span> */}
-                    [ SOURCE CODE]
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Project Card 3: AI EDTECH (Zuri) */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true, margin: "-50px" }} 
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="border border-outline-variant rounded-lg transition-all duration-300 flex flex-col bg-surface group hover:border-primary-fixed-dim hover:shadow-[0_0_20px_rgba(102,252,241,0.15)] hover:-translate-y-1 relative overflow-hidden"
-          >
-            <div className="relative w-full h-48 border-b border-outline-variant overflow-hidden bg-surface-container-lowest">
-              <Image 
-                src="/zuri.png" 
-                alt="Zuri Learning Platform Interface" 
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-primary-fixed-dim/20 mix-blend-color group-hover:opacity-0 transition-opacity duration-500 pointer-events-none"></div>
-            </div>
-
-            <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary-fixed-dim to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
-            
-            <div className="p-stack-lg flex flex-col grow relative z-10">
-              <div className="mb-stack-lg">
-                <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-sm flex items-center gap-2 group-hover:text-primary-fixed-dim transition-colors duration-300">
-                  <span className="text-primary-fixed-dim opacity-50 text-sm font-normal">&gt;_</span>
-                  Zuri
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">AI study platform that turns recorded lectures and past exam questions into short practice sessions, showing students exactly what to revise next.</p>
-              </div>
-              
-              <div className="mt-auto flex flex-col gap-stack-md">
-                <div className="flex flex-wrap gap-2">
-                  {['Next.js', 'TypeScript', 'PostgreSQL', 'AI / LLM API'].map((tech) => (
-                    <span key={tech} className="font-code-sm text-code-sm border border-outline-variant rounded px-2 py-1 text-on-surface-variant bg-background transition-all duration-300 group-hover:border-primary-fixed-dim/30 group-hover:text-primary-fixed-dim">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex gap-4 mt-2 pt-4 border-t border-outline-variant/50">
-                  <Link href="https://zurilearn.com" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
-                    {/* <span className="material-symbols-outlined text-[16px]">open_in_new</span> */}
-                    [ LIVE DEMO ]
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Project Card 4: AI/ML */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true, margin: "-50px" }} 
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="border border-outline-variant rounded-lg transition-all duration-300 flex flex-col bg-surface group hover:border-primary-fixed-dim hover:shadow-[0_0_20px_rgba(102,252,241,0.15)] hover:-translate-y-1 relative overflow-hidden"
-          >
-            <div className="relative w-full h-48 border-b border-outline-variant overflow-hidden bg-surface-container-lowest">
-              <Image 
-                src="/ai-predicton.PNG" 
-                alt="Predictive ML Interface" 
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-primary-fixed-dim/20 mix-blend-color group-hover:opacity-0 transition-opacity duration-500 pointer-events-none"></div>
-            </div>
-
-            <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary-fixed-dim to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"></div>
-            
-            <div className="p-stack-lg flex flex-col grow relative z-10">
-              <div className="mb-stack-lg">
-                <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-sm flex items-center gap-2 group-hover:text-primary-fixed-dim transition-colors duration-300">
-                  <span className="text-primary-fixed-dim opacity-50 text-sm font-normal">&gt;_</span>
-                  Predictive ML
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">University admission prediction system built on a Random Forest model, with every prediction explained using LIME & SHAP.</p>
-              </div>
-              
-              <div className="mt-auto flex flex-col gap-stack-md">
-                <div className="flex flex-wrap gap-2">
-                  {['Python', 'Random Forest', 'LIME', 'SHAP'].map((tech) => (
-                    <span key={tech} className="font-code-sm text-code-sm border border-outline-variant rounded px-2 py-1 text-on-surface-variant bg-background transition-all duration-300 group-hover:border-primary-fixed-dim/30 group-hover:text-primary-fixed-dim">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex gap-4 mt-2 pt-4 border-t border-outline-variant/50">
-                  <Link href="https://github.com/Obiwumma/Admission-Prediction-System-XAI" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
-                    <span className="material-symbols-outlined text-[16px]"></span>
-                    [ SOURCE CODE ]
-                  </Link>
-                  {/* <Link href="#" target="_blank" className="font-label-caps text-label-caps flex items-center gap-1 text-on-surface-variant hover:text-primary-fixed-dim transition-colors duration-200">
-                    <span className="material-symbols-outlined text-[16px]">description</span>
-                    [ PAPER/DOCS ]
-                  </Link> */}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
+        <div className="flex flex-col gap-gutter">
+          {featured.map((p) => (
+            <FeaturedProject key={p.slug} project={p} />
+          ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            {rest.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} index={i} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
