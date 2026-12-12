@@ -45,6 +45,9 @@ export interface Project {
   description: string;
   image: string;
   imageAlt: string;
+  /** Real pixel size of the screenshot; used to show it uncropped. */
+  imageWidth?: number;
+  imageHeight?: number;
   tech: string[];
   live?: string;
   source?: string;
@@ -62,6 +65,8 @@ export const PROJECTS: Project[] = [
     description:
       "An AI study platform that turns recorded lectures and a university’s past exam questions into short practice sessions, so students see what they’ve got, what they haven’t, and exactly what to revise next.",
     image: "/zuri.png",
+    imageWidth: 1504,
+    imageHeight: 907,
     imageAlt: "Zuri landing page: “Find out what you don’t understand before your exam does.”",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "AI / LLM API"],
     live: "https://zurilearn.com",

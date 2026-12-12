@@ -58,15 +58,38 @@ function FeaturedProject({ project }: { project: Project }) {
       <SpotlightCard className="group relative grid lg:grid-cols-12 overflow-hidden rounded-xl border border-outline bg-surface transition-colors duration-500 hover:border-primary-fixed-dim/40">
         <div className="absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-primary-fixed-dim/70 to-transparent" aria-hidden />
 
-        <div className="relative lg:col-span-7 aspect-16/10 lg:aspect-auto lg:min-h-105 overflow-hidden border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface-container-lowest">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover object-top-left transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        {/* Screenshot shown whole, in a browser frame, so it stays sharp at this size */}
+        <div className="relative lg:col-span-7 flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface-container-lowest px-5 py-8 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+          <div className="absolute inset-0 bg-cyber-grid opacity-70 pointer-events-none" aria-hidden />
+          <div
+            className="absolute left-1/2 top-1/2 h-3/4 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-fixed-dim/15 blur-3xl pointer-events-none"
+            aria-hidden
           />
-          <div className="absolute inset-0 bg-linear-to-t from-surface/40 to-transparent pointer-events-none" aria-hidden />
+
+          <div className="relative w-full overflow-hidden rounded-lg border border-outline bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(102,252,241,0.06)] transition-transform duration-700 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.01]">
+            <div className="flex items-center gap-3 border-b border-outline-variant bg-surface-container-low px-3.5 py-2.5">
+              <div className="flex gap-1.5" aria-hidden>
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]/80" />
+              </div>
+              {project.live && (
+                <span className="mx-auto max-w-[70%] truncate rounded-md bg-background/80 px-3 py-1 font-code-sm text-[11px] text-on-surface-variant">
+                  {project.live.replace(/^https?:\/\//, "")}
+                </span>
+              )}
+              <span className="w-10.5" aria-hidden />
+            </div>
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              width={project.imageWidth ?? 1600}
+              height={project.imageHeight ?? 1000}
+              sizes="(max-width: 1024px) 92vw, 640px"
+              quality={90}
+              className="block h-auto w-full"
+            />
+          </div>
         </div>
 
         <div className="lg:col-span-5 p-6 md:p-10 flex flex-col">
